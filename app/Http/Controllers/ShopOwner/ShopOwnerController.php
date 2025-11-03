@@ -30,4 +30,8 @@ class ShopOwnerController extends Controller
     {
         return view('shopOwner.profile');
     }
+
+
+
+    
 }
