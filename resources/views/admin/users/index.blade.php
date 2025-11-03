@@ -87,6 +87,7 @@
                                        title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
+                                    @if(!($user->role && $user->role->name === 'admin'))
                                     <form action="{{ route('admin.users.destroy', $user) }}" 
                                           method="POST" 
                                           class="d-inline"
@@ -99,6 +100,7 @@
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

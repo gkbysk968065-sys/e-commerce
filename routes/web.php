@@ -93,5 +93,14 @@ Route::middleware('auth')->group(function () {
         
         Route::resource('users', UserController::class);
         Route::resource('roles', \App\Http\Controllers\Admin\RoleController::class);
+        Route::resource('shops', \App\Http\Controllers\Admin\ShopController::class);
+        Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
+        Route::resource('menu-items', \App\Http\Controllers\Admin\MenuItemController::class);
+        Route::resource('orders', \App\Http\Controllers\Admin\OrderController::class);
+        Route::resource('reviews', \App\Http\Controllers\Admin\ReviewController::class);
+        Route::resource('addresses', \App\Http\Controllers\Admin\AddressController::class);
+        Route::resource('bank-accounts', \App\Http\Controllers\Admin\BankAccountController::class);
+        Route::resource('withdrawals', \App\Http\Controllers\Admin\WithdrawalController::class);
+        Route::resource('wallets', \App\Http\Controllers\Admin\WalletController::class)->except(['create', 'store', 'destroy']);
     });
 });

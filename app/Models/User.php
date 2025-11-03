@@ -23,6 +23,19 @@ class User extends Authenticatable
         'phone',
         'password',
         'role_id',
+        // New profile and business fields
+        'address',
+        'is_verified',
+        'shop_name',
+        'shop_logo',
+        'category',
+        'aadhar_number',
+        'gst',
+        'fssai_license',
+        'pan_card',
+        'ride_type',
+        'bike_rc',
+        'driving_licence',
     ];
 
     /**
@@ -45,6 +58,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_verified' => 'boolean',
         ];
     }
 

@@ -7,6 +7,10 @@
     <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/fontawesome.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+    <style>
+        .req-star{ color:#dc3545; margin-left:4px; }
+        .d-none{ display:none !important; }
+    </style>
 </head>
 <body>
     <div class="header">
@@ -96,11 +100,11 @@
                     </div>
                 </div>
 
-                <form method="POST" action="{{ route('register') }}">
+                <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
                     @csrf
                     
                     <div class="form-group">
-                        <label class="form-label">Full Name</label>
+                        <label class="form-label">Full Name<span class="req-star">*</span></label>
                         <div class="input-group">
                             <i class="input-icon fas fa-user"></i>
                             <input type="text" 
@@ -116,23 +120,23 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Mobile Number</label>
+                        <label class="form-label">Mobile Number<span class="req-star">*</span></label>
                         <div class="input-group">
                             <i class="input-icon fas fa-phone"></i>
                             <input type="tel" 
-                                   class="form-control @error('email') is-invalid @enderror" 
-                                   name="email" 
-                                   value="{{ old('email') }}" 
+                                   class="form-control @error('phone') is-invalid @enderror" 
+                                   name="phone" 
+                                   value="{{ old('phone') }}" 
                                    placeholder="+91 Enter mobile number"
                                    required>
                         </div>
-                        @error('email')
+                        @error('phone')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Email Address</label>
+                        <label class="form-label">Email Address<span class="req-star">*</span></label>
                         <div class="input-group">
                             <i class="input-icon fas fa-envelope"></i>
                             <input type="email" 
@@ -147,26 +151,157 @@
                         @enderror
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label">Password</label>
-                        <div class="input-group">
-                            <i class="input-icon fas fa-lock"></i>
-                            <input type="password" 
-                                   class="form-control @error('password') is-invalid @enderror" 
-                                   name="password" 
-                                   placeholder="Enter your password"
-                                   required>
-                            <button type="button" class="password-toggle" onclick="togglePassword()">
-                                <i class="fas fa-eye"></i>
-                            </button>
+                    <!-- Shop Owner fields -->
+                    <div id="shopOwnerFields" style="display:none;">
+                        <hr>
+                        <h5 class="mb-3">Restaurant Details</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Shop Name<span id="star_shop_name" class="req-star d-none">*</span></label>
+                                    <input type="text" class="form-control @error('shop_name') is-invalid @enderror" name="shop_name" value="{{ old('shop_name') }}" placeholder="Restaurant/Shop name">
+                                    @error('shop_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Shop Logo</label>
+                                    <input type="file" class="form-control @error('shop_logo') is-invalid @enderror" name="shop_logo" accept="image/*">
+                                    @error('shop_logo')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
                         </div>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Address<span id="star_owner_address" class="req-star d-none">*</span></label>
+                                    <input type="text" class="form-control @error('address') is-invalid @enderror" name="address" value="{{ old('address') }}" placeholder="Full address">
+                                    @error('address')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Category<span id="star_category" class="req-star d-none">*</span></label>
+                                    <input type="text" class="form-control @error('category') is-invalid @enderror" name="category" value="{{ old('category') }}" placeholder="Food, Grocery, etc.">
+                                    @error('category')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Aadhar Number<span id="star_aadhar_owner" class="req-star d-none">*</span></label>
+                                    <input type="text" class="form-control @error('aadhar_number') is-invalid @enderror" name="aadhar_number" value="{{ old('aadhar_number') }}">
+                                    @error('aadhar_number')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">GST (optional)</label>
+                                    <input type="text" class="form-control @error('gst') is-invalid @enderror" name="gst" value="{{ old('gst') }}">
+                                    @error('gst')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">FSSAI Licence (optional)</label>
+                            <input type="text" class="form-control @error('fssai_license') is-invalid @enderror" name="fssai_license" value="{{ old('fssai_license') }}">
+                            @error('fssai_license')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                    </div>
+
+                    <!-- Delivery fields -->
+                    <div id="deliveryFields" style="display:none;">
+                        <hr>
+                        <h5 class="mb-3">Delivery Partner Details</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Address<span id="star_delivery_address" class="req-star d-none">*</span></label>
+                                    <input type="text" class="form-control @error('address') is-invalid @enderror" name="address" value="{{ old('address') }}" placeholder="Full address">
+                                    @error('address')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Aadhar Number<span id="star_aadhar_delivery" class="req-star d-none">*</span></label>
+                                    <input type="text" class="form-control @error('aadhar_number') is-invalid @enderror" name="aadhar_number" value="{{ old('aadhar_number') }}">
+                                    @error('aadhar_number')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Pan Card (optional)</label>
+                                    <input type="text" class="form-control @error('pan_card') is-invalid @enderror" name="pan_card" value="{{ old('pan_card') }}">
+                                    @error('pan_card')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Select Ride<span id="star_ride_type" class="req-star d-none">*</span></label>
+                                    <select class="form-select @error('ride_type') is-invalid @enderror" name="ride_type" id="rideType">
+                                        <option value="">Select</option>
+                                        <option value="cycle" {{ old('ride_type')=='cycle'?'selected':'' }}>Cycle</option>
+                                        <option value="bike" {{ old('ride_type')=='bike'?'selected':'' }}>Bike</option>
+                                        <option value="scooty" {{ old('ride_type')=='scooty'?'selected':'' }}>Scooty</option>
+                                    </select>
+                                    @error('ride_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="bikeDocs" style="display:none;">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Bike RC (image)<span id="star_bike_rc" class="req-star d-none">*</span></label>
+                                    <input type="file" class="form-control @error('bike_rc') is-invalid @enderror" name="bike_rc" accept="image/*">
+                                    @error('bike_rc')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Driving Licence (image)<span id="star_driving_licence" class="req-star d-none">*</span></label>
+                                    <input type="file" class="form-control @error('driving_licence') is-invalid @enderror" name="driving_licence" accept="image/*">
+                                    @error('driving_licence')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Password<span class="req-star">*</span></label>
+                                <div class="input-group">
+                                    <i class="input-icon fas fa-lock"></i>
+                                    <input type="password" 
+                                           class="form-control @error('password') is-invalid @enderror" 
+                                           name="password" 
+                                           placeholder="Enter your password"
+                                           required>
+                                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Re-enter Password<span class="req-star">*</span></label>
+                                <div class="input-group">
+                                    <i class="input-icon fas fa-lock"></i>
+                                    <input type="password" class="form-control" name="password_confirmation" placeholder="Re-enter password" required>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Hidden role_id field -->
-                    <input type="hidden" name="role_id" id="selectedRoleId" value="1">
+                    <input type="hidden" name="role_id" id="selectedRoleId" value="2">
 
                     <button type="submit" class="btn btn-primary">
                         Create Account
@@ -201,8 +336,65 @@
                     'delivery': 4
                 };
                 document.getElementById('selectedRoleId').value = roleMapping[roleName] || 2;
+
+                // Toggle field groups
+                document.getElementById('shopOwnerFields').style.display = roleName === 'show-owner' ? 'block' : 'none';
+                document.getElementById('deliveryFields').style.display = roleName === 'delivery' ? 'block' : 'none';
+                
+                // Required toggles
+                toggleRequired(roleName);
             });
         });
+
+        function toggleRequired(roleName) {
+            // Reset required
+            ['shop_name','address','category','aadhar_number','ride_type'].forEach(n => {
+                const el = document.querySelector(`[name="${n}"]`);
+                if (el) el.required = false;
+            });
+            ['shop_logo','bike_rc','driving_licence'].forEach(n => {
+                const el = document.querySelector(`[name="${n}"]`);
+                if (el) el.required = false;
+            });
+            // Reset stars
+            ['star_shop_name','star_owner_address','star_category','star_aadhar_owner','star_delivery_address','star_aadhar_delivery','star_ride_type','star_bike_rc','star_driving_licence']
+                .forEach(id => { const s=document.getElementById(id); if(s) s.classList.add('d-none'); });
+            
+            if (roleName === 'show-owner') {
+                req('shop_name','star_shop_name');
+                req('address','star_owner_address');
+                req('category','star_category');
+                req('aadhar_number','star_aadhar_owner');
+            } else if (roleName === 'delivery') {
+                req('address','star_delivery_address');
+                req('aadhar_number','star_aadhar_delivery');
+                req('ride_type','star_ride_type');
+                handleRideDocs();
+            }
+        }
+
+        function req(name, starId){ 
+            const el=document.querySelector(`[name="${name}"]`); if(el) el.required=true; 
+            const s=document.getElementById(starId); if(s) s.classList.remove('d-none');
+        }
+
+        // Ride docs toggle
+        const rideTypeEl = document.getElementById('rideType');
+        if (rideTypeEl) {
+            rideTypeEl.addEventListener('change', handleRideDocs);
+        }
+        function handleRideDocs(){
+            const val = (document.getElementById('rideType')||{}).value || '';
+            const show = (val === 'bike' || val === 'scooty');
+            const box = document.getElementById('bikeDocs');
+            if (box) box.style.display = show ? 'flex' : 'none';
+            const rc = document.querySelector('[name="bike_rc"]');
+            const dl = document.querySelector('[name="driving_licence"]');
+            const src = document.getElementById('star_bike_rc');
+            const sdl = document.getElementById('star_driving_licence');
+            if (rc) rc.required = show; if (src) src.classList.toggle('d-none', !show);
+            if (dl) dl.required = show; if (sdl) sdl.classList.toggle('d-none', !show);
+        }
 
         // Password toggle
         function togglePassword() {
@@ -228,6 +420,9 @@
         function showRegister() {
             window.location.href = '{{ route("register") }}';
         }
+
+        // Init defaults
+        handleRideDocs();
     </script>
 </body>
 </html>
