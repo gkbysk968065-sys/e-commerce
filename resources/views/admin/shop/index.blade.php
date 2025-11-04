@@ -58,7 +58,7 @@
         <h2><i class="fas fa-store me-2"></i>Shop Management</h2>
     </div>
     <div>
-        <a href="{{ route('admin.shops.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.shops.create') }}" class="btn btn-success">
             <i class="fas fa-plus me-1"></i>Add New Shop
         </a>
     </div>
@@ -154,7 +154,7 @@
             <i class="fas fa-store fa-3x text-muted mb-3"></i>
             <h5 class="text-muted">No Shops Found</h5>
             <p class="text-muted">Start by creating your first shop.</p>
-            <a href="{{ route('admin.shops.create') }}" class="btn btn-primary">
+            <a href="{{ route('admin.shops.create') }}" class="btn btn-success">
                 <i class="fas fa-plus me-1"></i>Create First Shop
             </a>
         </div>

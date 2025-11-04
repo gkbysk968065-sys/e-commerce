@@ -115,7 +115,7 @@
         </div>
 
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-success">
                 <i class="fas fa-save me-1"></i>Update Shop
             </button>
             <a href="{{ route('admin.shops.index') }}" class="btn btn-secondary">

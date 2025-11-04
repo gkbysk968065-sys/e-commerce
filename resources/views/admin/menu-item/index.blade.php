@@ -46,7 +46,7 @@
         <h2><i class="fas fa-utensils me-2"></i>Menu Item Management</h2>
     </div>
     <div>
-        <a href="{{ route('admin.menu-items.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.menu-items.create') }}" class="btn btn-success">
             <i class="fas fa-plus me-1"></i>Add New Menu Item
         </a>
     </div>

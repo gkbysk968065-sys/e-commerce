@@ -43,7 +43,7 @@
             @error('sort_order')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Update Category</button>
+            <button type="submit" class="btn btn-success"><i class="fas fa-save me-1"></i>Update Category</button>
             <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary"><i class="fas fa-times me-1"></i>Cancel</a>
         </div>
     </form>

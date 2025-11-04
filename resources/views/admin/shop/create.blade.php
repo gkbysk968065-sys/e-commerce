@@ -183,7 +183,7 @@
                       id="address" name="address" rows="2" 
                       placeholder="Enter shop address">{{ old('address') }}</textarea>
             @error('address')
-                <div class="invalid-feedback">{{ $message }}</div>
+                <div class="invalid-feedback">{{ $message }}</div> 
             @enderror
         </div>
 
@@ -214,12 +214,12 @@
         </div>
 
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-success">
                 <i class="fas fa-save me-1"></i>Create Shop
             </button>
             <a href="{{ route('admin.shops.index') }}" class="btn btn-secondary">
                 <i class="fas fa-times me-1"></i>Cancel
-            </a>
+            </a>  
         </div>
     </form>
 </div>

@@ -18,7 +18,7 @@
             <div class="mb-3">
                 <label class="form-label fw-bold">User:</label>
                 <p class="form-control-plaintext">{{ $wallet->user->name ?? 'N/A' }}</p>
-            </div>
+            </div> 
         </div>
         <div class="col-md-6">
             <div class="mb-3">

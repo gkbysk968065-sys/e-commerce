@@ -10,7 +10,7 @@
         <h2><i class="fas fa-university me-2"></i>Bank Account Management</h2>
     </div>
     <div>
-        <a href="{{ route('admin.bank-accounts.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.bank-accounts.create') }}" class="btn btn-success">
             <i class="fas fa-plus me-1"></i>Add New Bank Account
         </a>
     </div>

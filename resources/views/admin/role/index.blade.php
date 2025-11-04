@@ -58,7 +58,7 @@
         <h2><i class="fas fa-user-tag me-2"></i>Role Management</h2>
     </div>
     <div>
-        <a href="{{ route('admin.roles.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.roles.create') }}" class="btn btn-success">
             <i class="fas fa-plus me-1"></i>Add New Role
         </a>
     </div>

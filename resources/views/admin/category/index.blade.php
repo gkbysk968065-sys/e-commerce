@@ -46,7 +46,7 @@
         <h2><i class="fas fa-tags me-2"></i>Category Management</h2>
     </div>
     <div>
-        <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
+        <a href="{{ route('admin.categories.create') }}" class="btn btn-success">
             <i class="fas fa-plus me-1"></i>Add New Category
         </a>
     </div>

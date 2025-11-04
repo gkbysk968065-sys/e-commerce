@@ -10,7 +10,7 @@
 
     </div>
   <div>
-  <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
+  <a href="{{ route('admin.users.create') }}" class="btn btn-success">
         <i class="fas fa-plus me-1"></i>Add New User
     </a>
   </div>

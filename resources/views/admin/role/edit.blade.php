@@ -56,7 +56,7 @@
         </div>
 
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-success">
                 <i class="fas fa-save me-1"></i>Update Role
             </button>
             <a href="{{ route('admin.roles.index') }}" class="btn btn-secondary">

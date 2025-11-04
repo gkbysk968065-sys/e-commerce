@@ -6,12 +6,13 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="mb-0"><i class="fas fa-user me-2"></i>User Profile</h2>
-    <div class="d-flex gap-2">
-        <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary">
+    <div class="">
+         <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-success">
             <i class="fas fa-edit me-1"></i>Edit User
         </a>
         <a href="{{ route('admin.users.index') }}" class="btn btn-secondary ">
             <i class="fas fa-arrow-left me-1"></i> 
+            back
         </a>
     </div>
 </div>

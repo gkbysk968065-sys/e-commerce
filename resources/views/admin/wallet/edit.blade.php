@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Update Wallet</button>
+            <button type="submit" class="btn btn-success"><i class="fas fa-save me-1"></i>Update Wallet</button>
             <a href="{{ route('admin.wallets.index') }}" class="btn btn-secondary"><i class="fas fa-times me-1"></i>Cancel</a>
         </div>
     </form>
